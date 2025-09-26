@@ -1,0 +1,690 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soumettez votre dossier</title>
+  <!-- Feuilles de style -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+ 
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet' />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <!-- En-tête -->
+  <header>
+    <div class="logo-section">
+      <img src="{% static 'image/image/image.png' %}" alt="Logo ONMM" class="logo" />
+      <div class="brand">
+        <span class="arabic">السلك الوطني للأطباء الموريتانيين</span><br />
+        <span class="french">Ordre National des Médecins Mauritanien</span>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="{% url 'home' %}">Accueil</a></li>
+        <li class="dropdown">
+          <a href="#">Annonces ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="#">Annonce 1</a></li>
+            <li><a href="#">Annonce 2</a></li>
+          </ul>
+        </li>
+        <li><a href="{% url 'galarie' %}">Galerie</a></li>
+        <li><a href="{% url 'contacter' %}">Contactez-nous</a></li>
+      </ul>
+      <a href="{% url 'log' %}" class="btn-login">
+        <i class='bx bxs-user'></i> Connexion
+      </a>
+    </nav>
+  </header>
+
+  <!-- Contenu principal -->
+  <main>
+    <!-- Fil d'Ariane -->
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Accueil</a> &gt; Déposer votre dossier
+    </div>
+
+    <!-- Section du formulaire -->
+    <section class="form-section">
+      <h2>Soumettez votre dossier</h2>
+      
+      <!-- Barre de progression -->
+      <div class="step-wizard">
+        <div class="step active" data-step="1">Informations personnelles</div>
+        <div class="step" data-step="2">Informations sur l'éducation</div>
+        <div class="step" data-step="3">Expérience professionnelle</div>
+        <div class="step" data-step="4">Documents requis</div>
+        <div class="step" data-step="5">Déclaration et consentement</div>
+      </div>
+      
+      <!-- Formulaire multi-étapes -->
+      <form class="main-form" id="multiStepForm">
+        <!-- Étape 1 : Informations personnelles -->
+        <div class="form-step" id="step1" data-step="1">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sexe">Sexe</label>
+              <select id="sexe" required>
+                <option value="" disabled selected>— Sélectionner —</option>
+                <option value="Homme">Homme</option>
+                <option value="Femme">Femme</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nationalite">Nationalité</label>
+              <input type="text" id="nationalite" value="Mauritanie" readonly />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nni">Numéro de pièce d'identité</label>
+              <input type="text" id="nni" placeholder="0011223344" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Numéro de téléphone</label>
+              <div class="phone-group">
+                <span class="phone-prefix">+222</span>
+                <input type="text" id="phone" maxlength="8" placeholder="00 00 00 00" required />
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nom_prenom">Nom et prénom</label>
+              <input type="text" id="nom_prenom" placeholder="Nom Prénom" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Adresse e-mail</label>
+              <input type="email" id="email" placeholder="exemple@gmail.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date_naissance">Date de naissance</label>
+              <input type="date" id="date_naissance" required />
+            </div>
+            <div class="form-group">
+              <label for="adresse">Adresse</label>
+              <input type="text" id="adresse" placeholder="Adresse" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 2 : Informations sur l'éducation -->
+        <div class="form-step" id="step2" data-step="2" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="specialite">Spécialité</label>
+              <select id="specialite" required>
+                <option value="" selected disabled>— Sélectionner une spécialité —</option>
+                <option>Médecine générale</option>
+                <option>Cardiologie</option>
+                <option>Chirurgie générale</option>
+                <option>Gynécologie-Obstétrique</option>
+                <option>Pédiatrie</option>
+                <option>Neurologie</option>
+                <option>ORL (Oto-Rhino-Laryngologie)</option>
+                <option>Ophtalmologie</option>
+                <option>Dermatologie</option>
+                <option>Anesthésie-Réanimation</option>
+                <option>Radiologie</option>
+                <option>Psychiatrie</option>
+                <option>Orthopédie-Traumatologie</option>
+                <option>Urologie</option>
+                <option>Néphrologie</option>
+                <option>Gastro-entérologie</option>
+                <option>Pneumologie</option>
+                <option>Endocrinologie-Diabétologie</option>
+                <option>Rhumatologie</option>
+                <option>Médecine d'urgence</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sous_specialite">Sous-spécialité</label>
+              <input type="text" id="sous_specialite" placeholder="Sous-spécialité" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="diplome">Diplôme obtenu</label>
+              <input type="text" id="diplome" placeholder="Diplôme" required />
+            </div>
+            <div class="form-group">
+              <label for="annee_obtention">Année d'obtention du diplôme</label>
+              <input type="date" id="annee_obtention" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pays">Pays</label>
+              <input type="text" id="pays" placeholder="Pays" required />
+            </div>
+            <div class="form-group">
+              <label for="ville">Ville</label>
+              <input type="text" id="ville" placeholder="Ville" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="etablissement">Nom de l'université/établissement</label>
+              <input type="text" id="etablissement" placeholder="Université" required />
+            </div>
+          </div>
+          <div class="button-group step2-actions">
+            <button type="button" class="btn-retour" onclick="previousStep()">Retour</button>
+            <button type="button" class="btn-suivant" onclick="saveEducationStep2()">Enregistrer</button>
+          </div>
+        </div>
+
+        <!-- Ajout d'une nouvelle éducation -->
+        <div class="form-step education-form" id="education-add" style="display: none;">
+          <button type="button" class="add-another" onclick="backToStep2()"><i class='bx bx-plus-medical'></i> Ajouter une autre</button>
+          <br />
+          <div class="education-list" id="education-list">
+            <!-- Éléments ajoutés dynamiquement -->
+          </div>
+          <div class="edit-form" style="display: none;">
+            <label for="edit-degree">Diplôme</label>
+            <input type="text" id="edit-degree" name="edit-degree" />
+            <label for="edit-details">Université et Années</label>
+            <input type="text" id="edit-details" name="edit-details" />
+            <div class="button-group">  
+              <button type="button" class="btn-retour" onclick="backToStep2()">Annuler</button>
+              <button type="button" class="btn-suivant" onclick="goToStep3FromEducation()">Enregistrer</button>
+            </div>
+          </div>
+          <div class="button-group" style="margin-top: 16px;">
+            <button type="button" class="btn-retour" onclick="backToStep2()">Retour</button>
+            <button type="button" class="btn-suivant" onclick="goToStep3FromEducation()">Suivant</button>
+          </div>
+        </div>
+
+        <!-- Étape 3 : Expérience professionnelle -->
+        <div class="form-step" id="step3" data-step="3" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="poste">Poste occupé</label>
+              <input type="text" id="poste" placeholder="Poste" required />
+            </div>
+            <div class="form-group">
+              <label for="etablissement_exp">Nom de l'établissement</label>
+              <input type="text" id="etablissement_exp" placeholder="Établissement" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date_debut">Date de début</label>
+              <input type="date" id="date_debut" required />
+            </div>
+            <div class="form-group">
+              <label for="date_fin">Date de fin</label>
+              <input type="date" id="date_fin" />
+              <label><input type="checkbox" id="poste_actuel" /> Poste actuel</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pays_exp">Pays</label>
+              <input type="text" id="pays_exp" placeholder="Pays" required />
+            </div>
+            <div class="form-group">
+              <label for="ville_exp">Ville</label>
+              <input type="text" id="ville_exp" placeholder="Ville" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="description">Description</label>
+              <textarea id="description" placeholder="Description" required></textarea>
+            </div>
+          </div>
+          <div class="button-group step3-actions">
+            <button type="button" class="btn-retour" onclick="previousStep()">Retour</button>
+            <button type="button" class="btn-suivant" onclick="saveExperienceStep3()">Enregistrer</button>
+          </div>
+        </div>
+
+        <!-- Ajout d'expériences -->
+        <div class="form-step experience-add" id="experience-add" style="display: none;">
+          <button type="button" class="add-another" onclick="backToStep3()"><i class='bx bx-plus-medical'></i> Ajouter une autre</button>
+          <div class="experience-list" id="experience-list">
+            <!-- Éléments ajoutés dynamiquement -->
+          </div>
+          <div class="edit-exp-form" style="display: none; margin-top: 12px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="edit-position">Poste</label>
+                <input type="text" id="edit-position" placeholder="Poste occupé" />
+              </div>
+              <div class="form-group">
+                <label for="edit-exp-details">Détails</label>
+                <input type="text" id="edit-exp-details" placeholder="Détails (établissement, période...)" />
+              </div>
+            </div>
+            <div class="button-group">
+              <button type="button" class="btn-retour" onclick="cancelExperienceEdit()">Annuler</button>
+              <button type="button" class="btn-suivant" onclick="saveExperienceEdit()">Enregistrer</button>
+            </div>
+          </div>
+          <div class="button-group">
+            <button type="button" class="btn-retour" onclick="backToStep3()">Retour</button>
+            <button type="button" class="btn-suivant" onclick="goToStep4FromExperience()">Suivant</button>
+          </div>
+        </div>
+
+        <!-- Étape 4 : Documents requis -->
+        <div class="form-step" id="step4" data-step="4" style="display: none;">
+          <div class="upload-section">
+            <!-- Diplômes universitaires -->
+            <div class="upload-column">
+              <h3>Diplômes universitaires</h3>
+              <label class="custom-upload">
+                <input type="file" name="diplomes[]" multiple accept=".pdf,.jpg,.png,.doc,.docx" style="display: none;" onchange="handleFileUpload(this, 'diplomes')" />
+                <div class="upload-box">
+                  <i class="fas fa-cloud-upload-alt"></i>  
+                  <span class="upload-text">Importer un document</span>
+                </div>
+              </label>
+              <div class="uploaded-files" id="diplomes-files"></div>
+            </div>
+            <!-- Certificats de spécialisation -->
+            <div class="upload-column">
+              <h3>Certificats de spécialisation</h3>
+              <label class="custom-upload">
+                <input type="file" name="certificats[]" multiple accept=".pdf,.jpg,.png,.doc,.docx" style="display: none;" onchange="handleFileUpload(this, 'certificats')" />
+                <div class="upload-box">
+                  <i class="fas fa-cloud-upload-alt"></i>  
+                  <span class="upload-text">Importer un document</span>
+                </div>
+              </label>
+              <div class="uploaded-files" id="certificats-files"></div>
+            </div>
+            <!-- Autres documents -->
+            <div class="upload-column">
+              <h3>Autres documents</h3>
+              <label class="custom-upload">
+                <input type="file" name="autres[]" multiple accept=".pdf,.jpg,.png,.doc,.docx" style="display: none;" onchange="handleFileUpload(this, 'autres')" />
+                <div class="upload-box">
+                  <i class="fas fa-cloud-upload-alt"></i>  
+                  <span class="upload-text">Importer un document</span>
+                </div>
+              </label>
+              <div class="uploaded-files" id="autres-files"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Étape 5 : Déclaration et consentement -->
+        <div class="form-step" id="step5" data-step="5" style="display: none;">
+          <p>Veuillez lire et accepter la déclaration et le consentement.</p>
+          <label><input type="checkbox" id="consent" required /> J'accepte les conditions.</label>
+        </div>
+
+        <!-- Boutons de navigation -->
+        <div class="button-group">
+          <button type="button" class="btn-retour" id="prevBtn" onclick="previousStep()" style="display: none;">Retour</button>
+          <button type="button" class="btn-suivant" id="nextBtn" onclick="nextStep()">Suivant</button>
+          <button type="submit" class="btn-suivant" id="submitBtn" style="display: none;">Soumettre</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+    let currentEducationItem = null;
+    let currentExperienceItem = null;
+    let dossierId = null;
+
+    // Helpers
+    function hideAllSteps() {
+      document.querySelectorAll('.form-step').forEach((el) => (el.style.display = 'none'));
+    }
+
+    function setProgressActive(upToStepInclusive) {
+      document.querySelectorAll('.step').forEach((el, index) => {
+        el.classList.toggle('active', index + 1 <= upToStepInclusive);
+      });
+    }
+
+    function setGlobalButtonsVisibility(hideGlobal) {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      if (hideGlobal) {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'none';
+        return;
+      }
+      prevBtn.style.display = currentStep === 1 ? 'none' : 'inline-block';
+      nextBtn.style.display = currentStep === totalSteps ? 'none' : 'inline-block';
+      submitBtn.style.display = currentStep === totalSteps ? 'inline-block' : 'none';
+    }
+
+    function showSummarySection(sectionId, progressStep) {
+      hideAllSteps();
+      document.getElementById(sectionId).style.display = 'block';
+      setProgressActive(progressStep);
+      setGlobalButtonsVisibility(true);
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      hideAllSteps();
+      document.getElementById(`step${step}`).style.display = 'block';
+      setProgressActive(step);
+      const usesLocalActions = step === 2 || step === 3;
+      setGlobalButtonsVisibility(usesLocalActions);
+    }
+
+    function validateStep(step) {
+      const inputs = document.querySelectorAll(`#step${step} input[required], #step${step} select[required], #step${step} textarea[required]`);
+      for (let input of inputs) {
+        if (!input.value.trim()) {
+          alert(`Veuillez remplir le champ ${input.labels[0]?.textContent || 'requis'}`);
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Navigation
+    async function nextStep() {
+      if (currentStep === 1 && validateStep(1)) {
+        const data = {
+          sexe: document.getElementById('sexe').value,
+          nationalite: document.getElementById('nationalite').value,
+          nni: document.getElementById('nni').value,
+          phone: `+222${document.getElementById('phone').value.replace(/\s/g, '')}`,
+          nom_prenom: document.getElementById('nom_prenom').value,
+          email: document.getElementById('email').value,
+          date_naissance: document.getElementById('date_naissance').value,
+          adresse: document.getElementById('adresse').value
+        };
+        try {
+          const response = await fetch('/dossier/submit/step1/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const result = await response.json();
+          if (result.status === 'success') {
+            dossierId = result.dossier_id;
+            if (currentStep < totalSteps) {
+              currentStep++;
+              showStep(currentStep);
+            }
+          } else {
+            alert('Erreur lors de la soumission de l\'étape 1');
+          }
+        } catch (error) {
+          alert('Erreur réseau : ' + error.message);
+        }
+      } else if (currentStep === 4) {
+        await uploadFiles();
+        if (currentStep < totalSteps) {
+          currentStep++;
+          showStep(currentStep);
+        }
+      } else if (currentStep < totalSteps && validateStep(currentStep)) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function previousStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    // Education
+    async function saveEducationStep2() {
+      if (validateStep(2)) {
+        const data = {
+          dossier_id: dossierId,
+          specialite: document.getElementById('specialite').value,
+          sous_specialite: document.getElementById('sous_specialite').value,
+          diplome: document.getElementById('diplome').value,
+          annee_obtention: document.getElementById('annee_obtention').value,
+          pays: document.getElementById('pays').value,
+          ville: document.getElementById('ville').value,
+          etablissement: document.getElementById('etablissement').value
+        };
+        try {
+          const response = await fetch('/dossier/submit/step2/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const result = await response.json();
+          if (result.status === 'success') {
+            const list = document.getElementById('education-list');
+            const item = document.createElement('div');
+            item.className = 'education-item';
+            item.innerHTML = `
+              <span class="degree">${data.specialite}</span>
+              <span class="details">${data.pays} - ${data.etablissement} ${data.annee_obtention}</span>
+              <button type="button" class="edit-btn" onclick="showEditForm(this)">
+                <i class='bx bx-pencil'></i>
+              </button>
+            `;
+            list.appendChild(item);
+            document.getElementById('step2').querySelectorAll('input, select').forEach((el) => (el.value = ''));
+            showSummarySection('education-add', 2);
+          } else {
+            alert('Erreur lors de la soumission de l\'éducation');
+          }
+        } catch (error) {
+          alert('Erreur réseau : ' + error.message);
+        }
+      }
+    }
+
+    function backToStep2() { showStep(2); }
+
+    function showEditForm(btn) {
+      showSummarySection('education-add', 2);
+      currentEducationItem = btn.closest('.education-item');
+      const degreeText = currentEducationItem.querySelector('.degree')?.textContent || '';
+      const detailsText = currentEducationItem.querySelector('.details')?.textContent || '';
+      document.getElementById('edit-degree').value = degreeText;
+      document.getElementById('edit-details').value = detailsText;
+      document.querySelector('#education-add .edit-form').style.display = 'block';
+    }
+
+    function goToStep3FromEducation() {
+      if (currentEducationItem) {
+        const newDegree = document.getElementById('edit-degree').value.trim();
+        const newDetails = document.getElementById('edit-details').value.trim();
+        if (newDegree) currentEducationItem.querySelector('.degree').textContent = newDegree;
+        if (newDetails) currentEducationItem.querySelector('.details').textContent = newDetails;
+      }
+      document.querySelector('#education-add .edit-form').style.display = 'none';
+      showStep(3);
+    }
+
+    // Experience
+    async function saveExperienceStep3() {
+      if (validateStep(3)) {
+        const data = {
+          dossier_id: dossierId,
+          poste: document.getElementById('poste').value,
+          etablissement: document.getElementById('etablissement_exp').value,
+          date_debut: document.getElementById('date_debut').value,
+          date_fin: document.getElementById('date_fin').value || null,
+          poste_actuel: document.getElementById('poste_actuel').checked,
+          pays: document.getElementById('pays_exp').value,
+          ville: document.getElementById('ville_exp').value,
+          description: document.getElementById('description').value
+        };
+        try {
+          const response = await fetch('/dossier/submit/step3/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const result = await response.json();
+          if (result.status === 'success') {
+            const list = document.getElementById('experience-list');
+            const item = document.createElement('div');
+            item.className = 'experience-item';
+            item.innerHTML = `
+              <div class="experience-content">
+                <span class="position">${data.poste}</span>
+                <span class="details">${data.etablissement}, ${data.pays}, ${data.date_debut}${data.date_fin ? ' - ' + data.date_fin : ''}</span>
+              </div>
+              <button type="button" class="edit-btn" onclick="showEditExperienceForm(this)">
+                <i class='bx bx-pencil'></i>
+              </button>
+            `;
+            list.appendChild(item);
+            document.getElementById('step3').querySelectorAll('input, textarea').forEach((el) => (el.value = ''));
+            document.getElementById('poste_actuel').checked = false;
+            showSummarySection('experience-add', 3);
+          } else {
+            alert('Erreur lors de la soumission de l\'expérience');
+          }
+        } catch (error) {
+          alert('Erreur réseau : ' + error.message);
+        }
+      }
+    }
+
+    function backToStep3() { showStep(3); }
+
+    function showEditExperienceForm(btn) {
+      showSummarySection('experience-add', 3);
+      currentExperienceItem = btn.closest('.experience-item');
+      const pos = currentExperienceItem.querySelector('.position')?.textContent || '';
+      const det = currentExperienceItem.querySelector('.details')?.textContent || '';
+      document.getElementById('edit-position').value = pos;
+      document.getElementById('edit-exp-details').value = det;
+      document.querySelector('#experience-add .edit-exp-form').style.display = 'block';
+    }
+
+    function cancelExperienceEdit() {
+      document.querySelector('#experience-add .edit-exp-form').style.display = 'none';
+      currentExperienceItem = null;
+    }
+
+    function saveExperienceEdit() {
+      if (currentExperienceItem) {
+        const newPos = document.getElementById('edit-position').value.trim();
+        const newDet = document.getElementById('edit-exp-details').value.trim();
+        if (newPos) currentExperienceItem.querySelector('.position').textContent = newPos;
+        if (newDet) currentExperienceItem.querySelector('.details').textContent = newDet;
+      }
+      cancelExperienceEdit();
+    }
+
+    function goToStep4FromExperience() { showStep(4); }
+
+    // File Uploads
+    async function handleFileUpload(input, sectionId) {
+      const files = input.files;
+      const container = document.getElementById(`${sectionId}-files`);
+      const maxSize = 5 * 1024 * 1024; // 5MB
+      Array.from(files).forEach((file) => {
+        if (file.size > maxSize) {
+          alert(`Le fichier ${file.name} dépasse la taille maximale de 5 Mo.`);
+          return;
+        }
+        if (!['application/pdf', 'image/jpeg', 'image/png', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(file.type)) {
+          alert(`Type de fichier non supporté pour ${file.name}.`);
+          return;
+        }
+        const fileDiv = document.createElement('div');
+        fileDiv.className = 'file-item';
+        fileDiv.innerHTML = `
+          <div class="file-info">
+            <span class="file-icon"><i class="far ${file.type.includes('image') ? 'fa-image' : 'fa-file'}"></i></span>
+            <span class="file-name">${file.name}</span>
+            <span class="file-size">${(file.size / 1024).toFixed(2)} KB</span>
+          </div>
+          <div class="file-progress">
+            <div class="progress-bar" style="width: 100%; background-color: #4CAF50;"></div>
+            <span class="progress-text">100%</span>
+          </div>
+          <button type="button" class="remove-file" onclick="removeFile(this)">
+            <i class='bx bx-x'></i>
+          </button>
+        `;
+        container.appendChild(fileDiv);
+      });
+    }
+
+    async function uploadFiles() {
+      const sections = ['diplomes', 'certificats', 'autres'];
+      for (let section of sections) {
+        const input = document.querySelector(`input[name="${section}[]"]`);
+        if (input.files.length > 0) {
+          const formData = new FormData();
+          formData.append('dossier_id', dossierId);
+          formData.append('type_document', section.slice(0, -1)); // Remove 's' for type_document
+          Array.from(input.files).forEach((file) => formData.append('files', file));
+          try {
+            const response = await fetch('/dossier/submit/documents/', {
+              method: 'POST',
+              body: formData
+            });
+            const result = await response.json();
+            if (result.status !== 'success') {
+              alert(`Erreur lors du téléchargement des ${section}`);
+              return false;
+            }
+          } catch (error) {
+            alert('Erreur réseau : ' + error.message);
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function removeFile(btn) { btn.closest('.file-item').remove(); }
+
+    // Form Submission
+    document.getElementById('multiStepForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (validateStep(5)) {
+        try {
+          const response = await fetch('/dossier/submit/step5/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ dossier_id: dossierId })
+          });
+          const result = await response.json();
+          if (result.status === 'success') {
+            alert(result.message);
+            // Reset form or redirect
+            window.location.href = '/dossier/';
+          } else {
+            alert('Erreur lors de la soumission finale');
+          }
+        } catch (error) {
+          alert('Erreur réseau : ' + error.message);
+        }
+      }
+    });
+
+    // Phone number formatting
+    document.getElementById('phone').addEventListener('input', function (e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 8) value = value.slice(0, 8);
+      e.target.value = value.replace(/(\d{2})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+    });
+
+    // Initialize
+    showStep(currentStep);
+  </script>
+</body>
+</html>

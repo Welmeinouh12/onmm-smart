@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la Demande</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+    <div class="header">
+        <div class="header-left">
+            <div class="header-title">gestion du demende</div>
+        </div>
+        <div class="header-right">
+            <div class="admin-section">
+                <i class='bx bx-bell'></i>
+                <div class="admin-info">
+                    <div class="admin-name">{{ user.username }}</div>
+                    <div class="admin-role">Admin</div>
+                </div>
+                <div class="admin-dropdown">
+                    <i class='bx bx-chevron-down'></i>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item logout">
+                            <i class='bx bx-log-out'></i>
+                            <a href="{% url 'home' %}">Log out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+    <div class="sidebar">
+         <img src="{% static 'image/image/logo.png' %}" alt="Logo" class="logo">
+        <ul class="menu">
+
+        
+            <li class="menu-item">
+                <i class='bx bx-grid-alt'></i> <a href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+            <li class="menu-item active">
+                <i class='bx bx-time-five'></i> <a href="#">Gestion des demandes</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-copy-alt'></i> <a href="#">Gestion des Médecins</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-plus-medical'></i> <a href="#">Gestion des spécialités</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-layer'></i> <a href="#">Gestion des Réclamations</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-poll'></i> <a href="#">Gestion des Sondages</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-info-circle'></i> <a href="#">Diffusion d'information</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-cog'></i> <a href="parametre">Paramètres</a> <span class="dropdown">▼</span>
+            </li>
+        </ul>
+    </div>
+    <div class="table-container" style="margin-top:40px;">
+        <h4 style="margin-bottom:24px;">Détail de la demande</h4>
+        <table class="demand-table" style="width:80%;margin:auto;background:#fff;border-radius:10px;box-shadow:0 2px 8px #0001;">
+            <thead>
+                <tr style="background:#f8f8f8;">
+                    <th style="padding:16px 8px;">ID DEMANDE</th>
+                    <th style="padding:16px 8px;">DEMANDEUR</th>
+                    <th style="padding:16px 8px;">DATE</th>
+                    <th style="padding:16px 8px;">STATUT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if demande %}
+                <tr>
+                    <td style="padding:16px 8px;font-weight:500;">#{{ demande.id }}</td>
+                    <td style="padding:16px 8px;">{% if demande.utilisateur %}{{ demande.utilisateur.nom }}{% else %}{{ demande.nom_prenom }}{% endif %}</td>
+                    <td style="padding:16px 8px;">{{ demande.created_at|date:"d/m/Y" }}</td>
+                    <td style="padding:16px 8px;">
+                        <span style="color:{% if demande.statut|lower == 'en attente' %}orange{% elif demande.statut|lower == 'terminée' %}green{% elif demande.statut|lower == 'annulée' %}red{% else %}#333{% endif %};font-weight:500;">
+                            {{ demande.statut|lower }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">Aucune demande disponible.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

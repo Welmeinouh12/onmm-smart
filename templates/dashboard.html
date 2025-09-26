@@ -1,0 +1,264 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+        .stats-container, .chart-section {
+            margin-bottom: 32px;
+        }
+        .side-stat-box {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px #0001;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .side-stat-box h4 {
+            margin-bottom: 18px;
+            font-size: 1.07em;
+            color: #38b000;
+        }
+        .pie-container {
+            height: 140px;
+            width: 140px;
+            margin: auto;
+        }
+        .request-side-list {
+            list-style: none;
+            padding: 0;
+        }
+        .request-side-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            border-radius: 7px;
+            padding: 8px 14px;
+        }
+        .status-label {
+            border-radius: 12px;
+            font-size: 0.96em;
+            padding: 2px 12px;
+        }
+        .status-pending { background:#ffe066; color: #856404; }
+        .status-accepted { background:#d4edda; color: #155724; }
+        .status-rejected { background:#f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+   <header>
+    <div class="header">
+        <div class="header-left">
+            <div class="header-title">Dashboard</div>
+        </div>
+        <div class="header-right">
+            <div class="admin-section">
+                <i class='bx bx-bell'></i>
+                <div class="admin-info">
+                    <div class="admin-name">{{ user.username }}</div>
+                    <div class="admin-role">Admin</div>
+                </div>
+                <div class="admin-dropdown">
+                    <i class='bx bx-chevron-down'></i>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item logout">
+                            
+                            <a href="{% url 'home' %}"><i class='bx bx-log-out'></i>Log out</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+     <br><br><br><br> 
+    <div class="sidebar">
+        <img src="{% static 'image/image/logo.png' %}" alt="Logo" class="logo">
+        <ul class="menu">
+            <li class="menu-item active">
+                <i class='bx bx-grid-alt'></i> <a href="{% url 'dashboard' %}">Dashboard</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-time-five'></i> <a href="{% url 'gestion_du_demende' %}">Gestion des demandes</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-copy-alt'></i> <a href="{% url 'g_medecins' %}">Gestion des Médecins</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-plus-medical'></i> <a href="#">Gestion des spécialités</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-layer'></i> <a href="#">Gestion des Réclamations</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-poll'></i> <a href="#">Gestion des Sondages</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-info-circle'></i> <a href="#">Diffusion d'information</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-vote-yea'></i> <a href="#">Processus Électoral</a>
+            </li>
+            <li class="menu-item">
+                <i class='bx bx-cog'></i> <a href="{% url 'parametre' %}">Paramètres</a> <span class="dropdown">▼</span>
+            </li>
+        </ul>
+    </div>
+     <div class="main-content">
+      <div class="dashboard-grid">
+        <div>
+            <div class="stats-container">
+                <!-- tes stat-box existants -->
+                <div class="stat-box"><i class='bx bx-cube'></i><span>Nombre de commandes en attente</span>
+                    <strong>{{en_attente}}</strong>
+                </div>
+                <div class="stat-box"><i class='bx bx-cube'></i> <span>Nombre de commandes annulées</span>
+                    <strong>{{annulees}}</strong>
+                </div>
+                <div class="stat-box"><i class='bx bx-cube'></i> <span>Nombre de commandes acceptées</span>
+                    <strong>{{terminees}}</strong>
+                </div>
+                <div class="stat-box"><i class='bx bx-cube'></i> <span>Total des demandes</span>
+                    <strong>{{total_demandes}}</strong>
+                </div>
+            </div><br><br><br><br><br><br><br><br><br>
+            <div class="chart-section">
+                <canvas id="medecinsChart" height="220"></canvas>
+            </div>
+        </div>
+        <div>
+            <div class="side-stat-box">
+                <h4>Statistiques</h4>
+                <ul>
+                  <li>Médecins Mauritaniens : <b>{{ nb_mauritaniens }}</b></li>
+                  <li>Médecins étrangers : <b>{{ nb_etrangers }}</b></li>
+                  <li>Spécialité : <b>{{ nb_specialites }}</b></li>
+                </ul>
+                <div class="pie-container">
+                    <canvas id="pieStatChart" width="120" height="120"></canvas>
+                </div>
+                <div style="text-align:center;font-size:1.5em; margin-top:8px;">
+                  <span id="pieStatPercent">65%</span>
+                </div>
+            </div>
+            <div class="side-stat-box">
+               <h3>Demandes</h3>
+    <div class="A"><a href="{% url 'gestion_du_demende' %}"><span class="see-all">See all <i class='bx bx-right-arrow-alt'></i></span></a></div>
+
+      <ul class="request-list">
+    {% if demandes %}
+        {% for demande in demandes %}
+        <li class="request">
+            <i class='bx bx-bell'></i>
+            <span>{{ demande.titre }}</span>
+            <span class="status-label {% if demande.statut == 'En attente' %}en_attente{% elif demande.statut == 'Annulée' %}annulee{% elif demande.statut == 'Terminée' %}terminee{% endif %}">{{ demande.statut }}</span>
+            <span>
+              <button class="approve-btn" data-id="{{ demande.id }}" data-status="Terminée">Accepter</button>
+              <button class="reject-btn" data-id="{{ demande.id }}" data-status="Annulée">Rejeter</button>
+            </span>
+        </li>
+        {% endfor %}
+    {% else %}
+        <li class="request">Aucune demande disponible.</li>
+    {% endif %}
+</ul></div>
+                
+            </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // chart.js: graph medecins
+        const canvas = document.getElementById('medecinsChart');
+        const ctx = canvas.getContext('2d');
+        const green = '#38b000';
+        const pink = '#f06595';
+        const gradientGreen = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        gradientGreen.addColorStop(0, 'rgba(56, 176, 0, 0.25)');
+        gradientGreen.addColorStop(1, 'rgba(56, 176, 0, 0.02)');
+        const gradientPink = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        gradientPink.addColorStop(0, 'rgba(240, 101, 149, 0.25)');
+        gradientPink.addColorStop(1, 'rgba(240, 101, 149, 0.02)');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                datasets: [
+                    {
+                        label: 'Hommes',
+                        data: [1.1, 2.0, 3.4, 3.9, 3.7, 4.0, 4.4, 4.8, 4.6, 4.7, 5.0, 5.3],
+                        borderColor: green,
+                        backgroundColor: gradientGreen,
+                        fill: true, tension: 0.4, borderWidth: 2,
+                        pointBackgroundColor: green, pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 3,
+                    },
+                    {
+                        label: 'Femmes',
+                        data: [0.9, 1.7, 2.6, 3.1, 2.8, 2.9, 3.3, 4.5, 4.4, 4.6, 5.1, 5.2],
+                        borderColor: pink,
+                        backgroundColor: gradientPink,
+                        fill: true, tension: 0.4, borderWidth: 2,
+                        pointBackgroundColor: pink, pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 3,
+                    }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8 }},
+                    tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}k` }}
+                },
+                scales: {
+                    y: { beginAtZero: false, ticks: { callback: v => `${v}k` }, grid: { color: 'rgba(0,0,0,0.06)' }},
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // chart.js: pie stat
+        const pieCanvas = document.getElementById('pieStatChart');
+        if(pieCanvas){
+          new Chart(pieCanvas.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+              labels: ['Mauritaniens', 'Étrangers', 'Spécialités'],
+              datasets: [{
+                data: [
+                  {{ nb_mauritaniens|default:40 }},
+                  {{ nb_etrangers|default:10 }},
+                  {{ nb_specialites|default:20 }}
+                ],
+                backgroundColor: ['#38b000', '#f06595', '#FFD700'],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              cutout: '70%',
+              plugins: {
+                legend: { display: false },
+                tooltip: { enabled: true }
+              }
+            }
+          });
+          // Met à jour le pourcentage affiché
+          let total = {{ nb_mauritaniens|default:40 }} + {{ nb_etrangers|default:10 }} + {{ nb_specialites|default:20 }};
+          let percent = Math.round(100 * ({{ nb_mauritaniens|default:40 }} / total));
+          document.getElementById('pieStatPercent').innerText = percent + '%';
+        }
+      });
+    </script>
+</body>
+</html>
